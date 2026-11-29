@@ -68,9 +68,34 @@ function isAchievable(requiredGPA) {
 // 목표 성적 추천 결과 출력
 function showRecommendation() {
     const target = document.getElementById("targetGPA").value;
+    const output = document.getElementById("recommendResult");
 
-    if (!validateTargetGPA(target) || courses.length === 0) {
-        alert("과목과 목표 평점을 입력하세요.");
+    output.textContent = "";
+
+    if (courses.length === 0) {
+        alert("과목을 먼저 추가하세요.");
+        return;
+    }
+
+    if (target.trim() === "") {
+        alert("목표 평점을 입력하세요.");
+        return;
+    }
+
+    if (!validateTargetGPA(target)) {
+        alert("목표 평점은 0~4.5 사이로 입력하세요.");
+        return;
+    }
+
+    const currentGPA = calculateGPA(courses);
+
+    if (Math.abs(Number(target) - currentGPA) < 0.000001) {
+        alert("이미 목표 평점을 달성했습니다!");
+        return;
+    }
+
+    if (Number(target) < currentGPA) {
+        alert("현재 평균 평점보다 낮은 목표입니다.");
         return;
     }
 
@@ -83,8 +108,19 @@ function showRecommendation() {
 
     const recommendedGPA = calculateGPA(result);
 
-    document.getElementById("recommendResult").textContent =
-        result.map(c => c.name + ": " + c.grade).join(" / ")
-        + " | 추천 예상 평균 평점: "
-        + recommendedGPA.toFixed(2) + " / 4.5";
+    result.forEach((c, i) => {
+        output.append(c.name + ": " + courses[i].grade + " → ");
+
+        const grade = document.createElement("span");
+        grade.textContent = c.grade;
+
+        if (GRADE_POINTS[c.grade] > GRADE_POINTS[courses[i].grade]) {
+            grade.style.color = "green";
+        }
+
+        output.append(grade, " / ");
+    });
+
+    output.append("추천 예상 평균 평점: "
+        + recommendedGPA.toFixed(2) + " / 4.5");
 }
