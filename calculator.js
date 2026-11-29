@@ -58,10 +58,16 @@ function validateCourse(course) {
         return false;
     }
 
+    if (typeof course.credits !== "number"
+        && typeof course.credits !== "string") {
+        return false;
+    }
+
     const credits = Number(course.credits);
 
     return Number.isFinite(credits)
         && credits > 0
+        && typeof course.grade === "string"
         && Object.prototype.hasOwnProperty.call(
             gradePoints, course.grade
         );
