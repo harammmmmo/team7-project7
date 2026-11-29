@@ -28,35 +28,31 @@ function validateTargetGPA(targetGPA) {
 // 목표 평점에 맞는 성적 추천
 // 현재 성적을 유지하면서 목표 평점에 맞게 성적 향상
 function recommendGrades(courses, requiredGPA) {
-    if (!isAchievable(requiredGPA) || courses.length === 0) {
+    if (!isAchievable(requiredGPA)) {
         return null;
     }
 
     const grades = Object.keys(GRADE_POINTS).reverse();
     const result = courses.map(c => ({ ...c }));
 
-    const totalCredits = result.reduce(
-        (sum, c) => sum + Number(c.credits), 0
-    );
+    while (calculateGPA(result) < requiredGPA) {
+        let improved = false;
 
-    let points = result.reduce(
-        (sum, c) => sum + GRADE_POINTS[c.grade] * c.credits, 0
-    );
-
-    while (points < requiredGPA * totalCredits) {
         for (const c of result) {
-            const i = grades.indexOf(c.grade);
+            const index = grades.indexOf(c.grade);
 
-            if (i < grades.length - 1) {
-                points += (GRADE_POINTS[grades[i + 1]]
-                    - GRADE_POINTS[c.grade]) * c.credits;
-
-                c.grade = grades[i + 1];
+            if (index >= 0 && index < grades.length - 1) {
+                c.grade = grades[index + 1];
+                improved = true;
             }
 
-            if (points >= requiredGPA * totalCredits) {
-                break;
+            if (calculateGPA(result) >= requiredGPA) {
+                return result;
             }
+        }
+
+        if (!improved) {
+            return null;
         }
     }
 
@@ -80,6 +76,15 @@ function showRecommendation() {
 
     const result = recommendGrades(courses, Number(target));
 
+    if (!result) {
+        alert("성적 추천이 불가능합니다.");
+        return;
+    }
+
+    const recommendedGPA = calculateGPA(result);
+
     document.getElementById("recommendResult").textContent =
-        result.map(c => c.name + ": " + c.grade).join(" / ");
+        result.map(c => c.name + ": " + c.grade).join(" / ")
+        + " | 추천 예상 평균 평점: "
+        + recommendedGPA.toFixed(2) + " / 4.5";
 }
