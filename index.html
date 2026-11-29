@@ -36,6 +36,18 @@
 <p>평균 학점: <span id="gpa">0.00</span> / 4.5</p>
 <p>총 이수학점: <span id="totalCredits">0</span>학점</p>
 
+<h2>누적 평균 학점 계산</h2>
+
+<input type="number" id="prevCredits"
+       placeholder="기존 이수 학점" min="0">
+
+<input type="number" id="prevGPA"
+       placeholder="기존 평균 평점" min="0" max="4.5" step="0.01">
+
+<button onclick="calculateCumulative()">누적 학점 계산</button>
+
+<p>누적 평균 학점: <span id="cumulativeGPA">-</span> / 4.5</p>
+
 <div class="gpa-visualization">
     <h3>평균 학점 시각화</h3>
     <p><span id="gpa-value">0.00</span> / 4.5</p>

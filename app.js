@@ -46,3 +46,41 @@ function updateGPA() {
 
     visualizeGPA(result);
 }
+
+function calculateCumulative() {
+    const prevCredits = document.getElementById("prevCredits").value;
+    const prevGPA = document.getElementById("prevGPA").value;
+
+    if (prevCredits.trim() === "" || prevGPA.trim() === "") {
+        alert("기존 학점과 평균 평점을 입력하세요.");
+        return;
+    }
+
+    // 기존 학점과 평점
+    const oldCredits = Number(prevCredits);
+    const oldGPA = Number(prevGPA);
+
+    // 이번 학기 학점과 평균 평점 자동 계산
+    const newCredits = calculateTotalCredits(courses);
+    const currentResult = calculateGPA(courses);
+
+    const newGPA = typeof currentResult === "number"
+        ? currentResult
+        : currentResult?.gpa;
+
+    // 누적 평균 학점 계산
+    const result = calculateCumulativeGPA(
+        oldCredits,
+        oldGPA,
+        newCredits,
+        newGPA
+    );
+
+    if (result === null || !Number.isFinite(result)) {
+        alert("입력값을 확인하세요.");
+        return;
+    }
+
+    document.getElementById("cumulativeGPA").textContent =
+        result.toFixed(2);
+}
