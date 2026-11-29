@@ -36,10 +36,10 @@
 
 | 담당 | 역할 | 개발 파일 |
 |---|---|---|
-| 팀원 1 | 과목 입력, 추가 및 삭제 | index.html, app.js |
-| 팀원 2 | 4.5 만점 평균 학점 계산 | calculator.js |
-| 팀원 3 | 목표 학점 성적 조합 추천 | planner.js |
-| 팀원 4 | 디자인 및 결과 표시 | style.css, visualization.js |
+| 오하람 | 과목 입력, 추가 및 삭제 | index.html, app.js |
+| 송대성 | 4.5 만점 평균 학점 계산 | calculator.js |
+| 백서현 | 목표 학점 성적 조합 추천 | planner.js |
+| 이시우 | 디자인 및 결과 표시 | style.css, visualization.js |
 
 ## 7. 생성형 AI 활용
 코드 작성 보조, 오류 분석, 기능 테스트 및 코드 개선에 활용하였다.
