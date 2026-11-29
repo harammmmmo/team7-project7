@@ -207,3 +207,72 @@ th {
 #targetGPA {
     margin-bottom: 10px;
 }
+
+/* 다크모드 전환 버튼 */
+#darkModeBtn {
+    display: block;
+    width: auto;
+    margin-left: auto;
+    background-color: #374151;
+}
+
+/* 다크모드 디자인 */
+body.dark-mode {
+    background-color: #111827;
+    color: #f3f4f6;
+}
+
+.dark-mode .container {
+    background-color: #1f2937;
+}
+
+.dark-mode h1,
+.dark-mode #gpa-value {
+    color: #60a5fa;
+}
+
+.dark-mode h2,
+.dark-mode h3 {
+    color: #f3f4f6;
+}
+
+.dark-mode input,
+.dark-mode select {
+    background-color: #374151;
+    color: white;
+    border-color: #6b7280;
+}
+
+.dark-mode input::placeholder {
+    color: #d1d5db;
+}
+
+.dark-mode .result,
+.dark-mode .gpa-visualization,
+.dark-mode #recommendResult,
+.dark-mode #courseList li {
+    background-color: #374151;
+    color: white;
+    border-color: #4b5563;
+}
+
+.dark-mode .gpa-bar-container {
+    background-color: #4b5563;
+}
+
+.dark-mode .gpa-scale {
+    color: #d1d5db;
+}
+
+.dark-mode th {
+    background-color: #374151;
+}
+
+.dark-mode th,
+.dark-mode td {
+    border-color: #4b5563;
+}
+
+.dark-mode #darkModeBtn {
+    background-color: #4b5563;
+}

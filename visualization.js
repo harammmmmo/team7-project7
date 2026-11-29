@@ -22,3 +22,24 @@ function visualizeGPA(gpa) {
         bar.style.backgroundColor = "#f59e0b";
     }
 }
+
+
+// 다크모드 전환 및 저장
+function toggleDarkMode() {
+    const isDark = document.body.classList.toggle("dark-mode");
+    const button = document.getElementById("darkModeBtn");
+
+    button.textContent = isDark ? "☀️ 라이트모드" : "🌙 다크모드";
+
+    localStorage.setItem("darkMode", isDark ? "on" : "off");
+}
+
+// 저장된 화면 모드 불러오기
+document.addEventListener("DOMContentLoaded", function() {
+    if (localStorage.getItem("darkMode") === "on") {
+        document.body.classList.add("dark-mode");
+        document.getElementById("darkModeBtn").textContent =
+            "☀️ 라이트모드";
+    }
+});
+
