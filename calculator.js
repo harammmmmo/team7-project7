@@ -72,3 +72,36 @@ function validateCourse(course) {
             gradePoints, course.grade
         );
 }
+function calculateCumulativeGPA(prevCredits, prevGPA, newCredits, newGPA) {
+    const values = [prevCredits, prevGPA, newCredits, newGPA];
+
+    if (values.some(v =>
+        (typeof v !== "number" && typeof v !== "string")
+        || String(v).trim() === ""
+        || !Number.isFinite(Number(v))
+    )) {
+        return null;
+    }
+
+    prevCredits = Number(prevCredits);
+    prevGPA = Number(prevGPA);
+    newCredits = Number(newCredits);
+    newGPA = Number(newGPA);
+
+    if (prevCredits < 0 || newCredits < 0
+        || prevGPA < 0 || prevGPA > 4.5
+        || newGPA < 0 || newGPA > 4.5) {
+        return null;
+    }
+
+    const totalCredits = prevCredits + newCredits;
+
+    if (totalCredits === 0) {
+        return 0;
+    }
+
+    const totalPoints =
+        prevCredits * prevGPA + newCredits * newGPA;
+
+    return Number((totalPoints / totalCredits).toFixed(2));
+}
