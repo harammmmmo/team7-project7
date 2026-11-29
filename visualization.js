@@ -43,3 +43,16 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 });
 
+// 누적 평균 평점 시각화
+function visualizeCumulativeGPA(gpa) {
+    const bar = document.getElementById("cumulative-bar");
+
+    if (!bar || !Number.isFinite(gpa)) return;
+
+    const percentage = Math.max(
+        0, Math.min(100, gpa / 4.5 * 100)
+    );
+
+    bar.style.width = percentage + "%";
+}
+

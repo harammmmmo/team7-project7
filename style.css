@@ -276,3 +276,94 @@ body.dark-mode {
 .dark-mode #darkModeBtn {
     background-color: #4b5563;
 }
+
+/* 누적 학점 결과 디자인 */
+.cumulative-result {
+    margin: 20px 0;
+    padding: 20px;
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.cumulative-result h3 {
+    color: #15803d;
+    margin-top: 0;
+}
+
+.cumulative-result p {
+    font-size: 18px;
+    margin: 12px 0;
+}
+
+#cumulativeGPA {
+    font-size: 28px;
+    font-weight: bold;
+    color: #15803d;
+}
+
+#cumulativeCredits {
+    font-size: 22px;
+    font-weight: bold;
+    color: #15803d;
+}
+
+/* 누적 학점 다크모드 디자인 */
+.dark-mode .cumulative-result {
+    background-color: #064e3b;
+    border-color: #047857;
+    color: #f3f4f6;
+}
+
+.dark-mode .cumulative-result h3,
+.dark-mode #cumulativeGPA,
+.dark-mode #cumulativeCredits {
+    color: #86efac;
+}
+
+/* 누적 학점 모바일 반응형 디자인 */
+@media screen and (max-width: 600px) {
+    .cumulative-result {
+        padding: 15px;
+    }
+
+    .cumulative-result p {
+        font-size: 16px;
+    }
+
+    #cumulativeGPA {
+        font-size: 24px;
+    }
+
+    #cumulativeCredits {
+        font-size: 20px;
+    }
+}
+
+/* 누적 평균 평점 막대그래프 */
+.cumulative-bar-container {
+    width: 100%;
+    height: 20px;
+    background-color: #d1fae5;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+#cumulative-bar {
+    width: 0%;
+    height: 100%;
+    background-color: #16a34a;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* 누적 막대그래프 다크모드 */
+.dark-mode .cumulative-bar-container {
+    background-color: #065f46;
+}
+
+.dark-mode #cumulative-bar {
+    background-color: #4ade80;
+}

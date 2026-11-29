@@ -47,6 +47,8 @@ function updateGPA() {
     visualizeGPA(result);
 }
 
+
+
 function calculateCumulative() {
     const prevCredits = document.getElementById("prevCredits").value;
     const prevGPA = document.getElementById("prevGPA").value;
@@ -81,6 +83,16 @@ function calculateCumulative() {
         return;
     }
 
+    // 누적 평균 평점 출력
     document.getElementById("cumulativeGPA").textContent =
         result.toFixed(2);
+
+    // 총 누적 학점 출력
+    document.getElementById("cumulativeCredits").textContent =
+        oldCredits + newCredits;
+
+    // 누적 평균 평점 막대그래프 표시
+    visualizeCumulativeGPA(result);
 }
+
+

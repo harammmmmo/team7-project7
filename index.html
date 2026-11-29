@@ -46,7 +46,28 @@
 
 <button onclick="calculateCumulative()">누적 학점 계산</button>
 
-<p>누적 평균 학점: <span id="cumulativeGPA">-</span> / 4.5</p>
+
+<div class="cumulative-result">
+    <h3>전체 누적 학점 결과</h3>
+
+    <p>누적 평균 평점:
+        <span id="cumulativeGPA">-</span> / 4.5
+    </p>
+
+    <p>총 누적 학점:
+        <span id="cumulativeCredits">-</span>학점
+    </p>
+    <div class="cumulative-bar-container">
+    <div id="cumulative-bar"></div>
+</div>
+
+<div class="gpa-scale">
+    <span>0.0</span>
+    <span>2.25</span>
+    <span>4.5</span>
+</div>
+</div>
+
 
 <div class="gpa-visualization">
     <h3>평균 학점 시각화</h3>
